@@ -175,33 +175,33 @@
     </template>
 
     <!-- Delete Confirmation Modal -->
-    <div id="deleteModal" class="modal">
+    <dialog id="deleteModal" class="modal" aria-labelledby="deleteTitle">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Confirm Deletion</h3>
-                <button class="close-button" id="closeModal">&times;</button>
+                <h3 id="deleteTitle">Confirm Deletion</h3>
+                <button class="close-button" id="closeModal" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
                 <p>Are you sure you want to delete this task?</p>
                 <p class="task-to-delete"></p>
             </div>
             <div class="modal-footer">
-                <button class="button button-secondary" id="cancelDelete">Cancel</button>
+                <button class="button button-secondary" id="cancelDelete" autofocus>Cancel</button>
                 <button class="button button-danger" id="confirmDelete">Delete</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <!-- Edit Task Modal -->
-    <div id="editModal" class="modal">
+    <dialog id="editModal" class="modal" aria-labelledby="editTitle">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Edit Task</h3>
-                <button class="close-button" id="closeEditModal">&times;</button>
+                <h3 id="editTitle">Edit Task</h3>
+                <button class="close-button" id="closeEditModal" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="input-row">
-                    <input type="text" id="editTaskInput" placeholder="Task title" class="input">
+                    <input type="text" id="editTaskInput" aria-label="Task title" autofocus placeholder="Task title" class="input">
                 </div>
                 
                 <div class="input-row">
@@ -245,7 +245,7 @@
                 <button class="button" id="saveEdit">Save Changes</button>
             </div>
         </div>
-    </div>
+    </dialog>
 
     <script src="script.js"></script>
 </body>
