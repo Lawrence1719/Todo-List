@@ -288,20 +288,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // Toggle task details visibility
-    function toggleTaskDetails(taskElement) {
-        const details = taskElement.querySelector('.task-details');
-        const expandButton = taskElement.querySelector('.expand-button');
-        
-        if (details.classList.contains('expanded')) {
-            details.classList.remove('expanded');
-            expandButton.classList.remove('expanded');
-        } else {
-            details.classList.add('expanded');
-            expandButton.classList.add('expanded');
-        }
-    }
-    
     // Handle Enter key press
     function handleKeyDown(e) {
         if (e.key === 'Enter') {
@@ -450,6 +436,13 @@ document.addEventListener('DOMContentLoaded', function() {
         // Set notes if available
         if (task.notes) {
             taskNotes.textContent = task.notes;
+            taskDetails.id = 'notes-' + task.id;
+            expandButton.setAttribute('aria-controls', taskDetails.id);
+            expandButton.setAttribute('aria-expanded', 'false');
+            expandButton.addEventListener('click', () => {
+                const visible = taskDetails.classList.toggle('show');
+                expandButton.setAttribute('aria-expanded', String(visible));
+            });
         } else {
             taskDetails.style.display = 'none';
             expandButton.style.display = 'none';
@@ -457,7 +450,6 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Add event listeners
         checkbox.addEventListener('change', () => toggleTask(task.id));
-        expandButton.addEventListener('click', () => toggleTaskDetails(taskItem));
         editButton.addEventListener('click', () => showEditModal(task.id));
         deleteButton.addEventListener('click', () => showDeleteModal(task.id));
         
