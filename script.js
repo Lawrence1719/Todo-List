@@ -69,6 +69,9 @@ document.addEventListener('DOMContentLoaded', function() {
     cancelEditBtn.addEventListener('click', closeEditModal);
     saveEditBtn.addEventListener('click', saveEditedTask);
     
+    deleteModal.addEventListener('cancel', () => { taskIdToDelete = null; });
+    editModal.addEventListener('cancel', () => { taskIdToEdit = null; });
+
     // Close modals when clicking outside of them
     window.addEventListener('click', function(event) {
         if (event.target === deleteModal) {
@@ -210,13 +213,13 @@ document.addEventListener('DOMContentLoaded', function() {
         if (task) {
             taskIdToDelete = parseInt(id);
             taskToDeleteText.textContent = `"${task.text}"`;
-            deleteModal.classList.add('show');
+            deleteModal.showModal();
         }
     }
     
     // Close the delete modal
     function closeDeleteModal() {
-        deleteModal.classList.remove('show');
+        deleteModal.close();
         taskIdToDelete = null;
     }
     
@@ -225,6 +228,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (taskIdToDelete !== null) {
             deleteTask(taskIdToDelete);
             closeDeleteModal();
+            taskInput.focus();
         }
     }
     
@@ -250,13 +254,13 @@ document.addEventListener('DOMContentLoaded', function() {
             editTaskNotes.value = task.notes || '';
             
             // Show the modal
-            editModal.classList.add('show');
+            editModal.showModal();
         }
     }
     
     // Close the edit modal
     function closeEditModal() {
-        editModal.classList.remove('show');
+        editModal.close();
         taskIdToEdit = null;
     }
     
@@ -283,7 +287,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 saveToLocalStorage();
                 renderTasks();
                 syncWithServer(); // Optional: sync with server
+                const opener = taskList.querySelector(`[data-task-id="${taskIdToEdit}"] .edit-button`);
                 closeEditModal();
+                (opener || taskInput).focus();
             }
         }
     }
