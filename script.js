@@ -350,9 +350,9 @@ document.addEventListener('DOMContentLoaded', function() {
             switch (sortByValue) {
                 case 'dueDate':
                     // Handle empty dates (move to end)
-                    if (!a.dueDate) return 1;
+                    if (!a.dueDate) return b.dueDate ? 1 : 0;
                     if (!b.dueDate) return -1;
-                    return new Date(a.dueDate) - new Date(b.dueDate);
+                    return a.dueDate.localeCompare(b.dueDate);
                 
                 case 'priority':
                     // Define priority order
@@ -382,14 +382,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 taskList.appendChild(taskElement);
             });
         }
-    }
-    
-    // Format date from ISO string to local date format
-    function formatDate(dateString) {
-        if (!dateString) return '';
-        
-        const date = new Date(dateString);
-        return date.toLocaleDateString();
     }
     
     // Create a task element from template with all features
@@ -442,11 +434,12 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Set due date badge if available
         if (task.dueDate) {
-            dateBadge.textContent = formatDate(task.dueDate);
-            
-            // Add overdue class if applicable
+            // Date inputs represent local calendar days, not UTC timestamps.
+            const dueDate = new Date(task.dueDate + 'T00:00:00');
+            dateBadge.textContent = dueDate.toLocaleDateString();
+
             const today = new Date();
-            const dueDate = new Date(task.dueDate);
+            today.setHours(0, 0, 0, 0);
             if (!task.completed && dueDate < today) {
                 dateBadge.classList.add('overdue');
             }
